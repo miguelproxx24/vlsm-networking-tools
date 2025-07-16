@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Telecomunicaciones Avanzada</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0a0f1b;
+      color: #f0f0f5;
+      line-height: 1.6;
+    }
+    header {
+      background-color: #111827;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid #facc15;
+    }
+    header h1 {
+      font-size: 2.4rem;
+      color: #facc15;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #1f2937;
+      padding: 14px;
+      border-bottom: 2px solid #facc15;
+    }
+    nav a {
+      color: #facc15;
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #fde68a;
+    }
+    .container {
+      padding: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .card {
+      background-color: #1e293b;
+      padding: 25px;
+      margin-bottom: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.3);
+    }
+    .card h2 {
+      color: #facc15;
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      background-color: #0f172a;
+      border: 1px solid #475569;
+      color: white;
+      border-radius: 6px;
+    }
+    .btn {
+      background-color: #facc15;
+      color: #0a0f1b;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+    .btn:hover {
+      background-color: #fde68a;
+    }
+    .calc-output {
+      margin-top: 20px;
+      font-size: 1rem;
+      background: #0f172a;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #1e293b;
+      color: #94a3b8;
+      border-top: 2px solid #facc15;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aplicación Web - Redes y Telecomunicaciones</h1>
+  </header>
+
+  <nav>
+    <a href="#login">Login</a>
+    <a href="#calc">Calculadora Subneteo</a>
+    <a href="#vlans">VLANs</a>
+    <a href="#config">Switches</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- LOGIN -->
+    <div class="card" id="login">
+      <h2>Login</h2>
+      <form>
+        <div class="form-group">
+          <label for="user">Usuario:</label>
+          <input type="text" id="user" placeholder="Ingresa tu usuario">
+        </div>
+        <div class="form-group">
+          <label for="pass">Contraseña:</label>
+          <input type="password" id="pass" placeholder="Ingresa tu contraseña">
+        </div>
+        <button type="button" class="btn">Iniciar Sesión</button>
+      </form>
+    </div>
+
+    <!-- CALCULADORA SUBNETEO -->
+    <div class="card" id="calc">
+      <h2>Calculadora de Subneteo Avanzada</h2>
+      <p>Ingresa la dirección de red principal y la cantidad de hosts por subred:</p>
+      <form>
+        <div class="form-group">
+          <label for="ip">Dirección de red principal:</label>
+          <input type="text" id="ip" placeholder="Ej: 192.168.1.0">
+        </div>
+        <div class="form-group">
+          <label for="hosts">Hosts por subred (separados por coma):</label>
+          <input type="text" id="hosts" placeholder="Ej: 100,50,25">
+        </div>
+        <button type="button" class="btn" onclick="calcularSubredes()">Calcular Subredes</button>
+        <div class="calc-output" id="output"></div>
+      </form>
+      <h3>¿Cómo hacer subneteo en una casa real?</h3>
+      <p>En una red doméstica real, puedes separar el tráfico por función. Por ejemplo:</p>
+      <ul>
+        <li>Red para dispositivos personales: 192.168.10.0/24</li>
+        <li>Red para cámaras: 192.168.20.0/25</li>
+        <li>Red para visitas: 192.168.30.0/26</li>
+      </ul>
+    </div>
+
+    <!-- VLANs -->
+    <div class="card" id="vlans">
+      <h2>¿Qué son las VLANs?</h2>
+      <p>Permiten segmentar la red en grupos lógicos, mejorando la seguridad, el control y el tráfico de red.</p>
+      <h3>Configuración en Cisco:</h3>
+      <pre>
+Switch> enable
+Switch# configure terminal
+Switch(config)# vlan 10
+Switch(config-vlan)# name ADMIN
+Switch(config)# interface fa0/1
+Switch(config-if)# switchport access vlan 10
+      </pre>
+      <h3>Configuración en TP-Link:</h3>
+      <p>Desde el navegador: VLAN → 802.1Q VLAN → agregar VLAN ID y puertos → guardar cambios.</p>
+    </div>
+
+    <!-- SWITCH CONFIG -->
+    <div class="card" id="config">
+      <h2>Configuración de Switches</h2>
+      <h3>Comandos Cisco:</h3>
+      <pre>
+Switch(config)# hostname SW1
+Switch(config)# interface range fa0/1 - 24
+Switch(config-if-range)# switchport mode access
+Switch(config-if-range)# spanning-tree portfast
+      </pre>
+      <h3>Configuración TP-Link:</h3>
+      <ul>
+        <li>IP por defecto: 192.168.0.1</li>
+        <li>Accede al navegador</li>
+        <li>Configura VLAN, QoS, IGMP, etc.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2025 App de Telecomunicaciones - Creado por Miguel Romero Córdoba
+  </footer>
+
+  <script>
+    function calcularSubredes() {
+      const ip = document.getElementById('ip').value;
+      const hostsInput = document.getElementById('hosts').value;
+      const hostCounts = hostsInput.split(',').map(h => parseInt(h.trim())).filter(h => !isNaN(h));
+      
+      let outputHTML = `<strong>Red principal:</strong> ${ip}<br><br>`;
+      let baseIP = ip.split('.');
+      let currentHost = 0;
+      let base = (parseInt(baseIP[0]) << 24) | (parseInt(baseIP[1]) << 16) | (parseInt(baseIP[2]) << 8) | 0;
+
+      hostCounts.forEach((hosts, i) => {
+        let bits = 0;
+        while (Math.pow(2, bits) - 2 < hosts) bits++;
+        let blockSize = Math.pow(2, bits);
+        let subnetMask = 32 - bits;
+
+        let subnetIP = base + currentHost;
+        let subnetIPstr = [
+          (subnetIP >>> 24) & 255,
+          (subnetIP >>> 16) & 255,
+          (subnetIP >>> 8) & 255,
+          subnetIP & 255
+        ].join('.');
+
+        let broadcast = subnetIP + blockSize - 1;
+        let broadcastStr = [
+          (broadcast >>> 24) & 255,
+          (broadcast >>> 16) & 255,
+          (broadcast >>> 8) & 255,
+          broadcast & 255
+        ].join('.');
+
+        outputHTML += `Subred ${i + 1}:<br>`;
+        outputHTML += `&nbsp;&nbsp;- IP de red: ${subnetIPstr}/${subnetMask}<br>`;
+        outputHTML += `&nbsp;&nbsp;- Broadcast: ${broadcastStr}<br>`;
+        outputHTML += `&nbsp;&nbsp;- Hosts útiles: ${blockSize - 2}<br><br>`;
+
+        currentHost += blockSize;
+      });
+
+      document.getElementById('output').innerHTML = outputHTML;
+    }
+  </script>
+</body>
+</html>
