@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="320" viewBox="0 0 1100 320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1100" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0D1628"/>
+    </linearGradient>
+    <linearGradient id="card1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#132238"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="320" rx="14" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1098" height="318" rx="13" stroke="#1E3A5F" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="48" y="46" fill="#00E5FF" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="2">ARQUITECTURA DE HERRAMIENTAS WEB</text>
+  <text x="48" y="78" fill="#FFFFFF" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="800">VLSM Networking Tools</text>
+  <text x="48" y="102" fill="#94A3B8" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14">Módulos independientes 100% client-side en HTML5, CSS3 y JavaScript (sin dependencias externas)</text>
+
+  <!-- Module 1 -->
+  <rect x="48" y="128" width="480" height="156" rx="12" fill="url(#card1)" stroke="#00E5FF" stroke-width="1.5"/>
+  <text x="72" y="160" fill="#00E5FF" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">1. Calculadora de Subneteo IPv4 &amp; VLSM</text>
+  <text x="72" y="182" fill="#64748B" font-family="monospace" font-size="12">src/calculadora-subneteo-vlsm.html</text>
+  <text x="72" y="210" fill="#E2E8F0" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">• Entrada: IPv4 base, CIDR (/16–/30) y lista de hosts</text>
+  <text x="72" y="234" fill="#E2E8F0" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">• Motor binario con BigInt (red, broadcast, rango útil)</text>
+  <text x="72" y="258" fill="#E2E8F0" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">• Salida: Clasificación IP (A–E) + tabla de subredes VLSM</text>
+
+  <!-- Module 2 -->
+  <rect x="572" y="128" width="480" height="156" rx="12" fill="url(#card1)" stroke="#0EA5E9" stroke-width="1.5"/>
+  <text x="596" y="160" fill="#38BDF8" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">2. App Web de Redes, VLAN y Switches</text>
+  <text x="596" y="182" fill="#64748B" font-family="monospace" font-size="12">src/app-redes-vlsm.html</text>
+  <text x="596" y="210" fill="#E2E8F0" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">• Calculadora VLSM con ejemplo práctico residencial</text>
+  <text x="596" y="234" fill="#E2E8F0" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">• Referencia de VLAN 802.1Q (Cisco IOS y TP-Link)</text>
+  <text x="596" y="258" fill="#E2E8F0" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">• Comandos de configuración de switches (PortFast / Access)</text>
+</svg>
